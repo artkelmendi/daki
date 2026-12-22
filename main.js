@@ -10,14 +10,14 @@
   /* ---------- opening ---------- */
   // the heavy 3D work waits until the logo has drawn itself, so the drawing never stutters
   let booting = root.classList.contains('booting') && !root.classList.contains('open'), openAt = booting ? Infinity : -1e9, stage = null;
-  const drawn = booting ? new Promise(r => setTimeout(r, max(0, 1260 - performance.now()))) : Promise.resolve();
+  const drawn = booting ? Promise.race([$('.boot .dee').getAnimations()[0]?.finished, new Promise(r => setTimeout(r, 1800))]) : Promise.resolve();
   const openUp = () => {
     if (!booting) return;
     booting = false; openAt = stage ? performance.now() : -1e9; root.classList.add('open');
     setTimeout(() => root.classList.remove('booting', 'open'), 1150);
   };
   if (booting) {
-    setTimeout(openUp, max(0, 3200 - performance.now()));
+    setTimeout(openUp, 3400);
     for (const e of ['pointerdown', 'wheel', 'touchstart', 'keydown']) addEventListener(e, openUp, { once: true, passive: true });
   }
 
@@ -176,11 +176,11 @@
 
   /* ---------- 3D stage ---------- */
   const buildStage = async () => {
+    await drawn;
     const [THREE, { mergeGeometries }] = await Promise.all([
       import('three'), import('three/addons/utils/BufferGeometryUtils.js'),
       Promise.all(['600', '700', '800'].map(w => document.fonts.load(`${w} 40px Figtree`, 'Dakië'))).catch(() => { })
     ]);
-    await drawn;
     const renderer = new THREE.WebGLRenderer({ canvas: $('#stage'), antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.toneMapping = THREE.NeutralToneMapping;
     const kit = window.DakiKit(THREE, mergeGeometries), scene = new THREE.Scene();

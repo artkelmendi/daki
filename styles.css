@@ -50,22 +50,23 @@ h3 { font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
 .booting .boot { display: block; position: fixed; inset: 0; z-index: 40; --logo: clamp(116px, 11vw, 168px); }
 .boot i { position: absolute; inset: 0; }
 .boot .inner { background: #fff; --from: 0px; } .boot .outer { background: var(--crimson); --from: calc(var(--logo) * .44); }
-.boot svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--logo); overflow: visible; }
+.boot svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--logo); overflow: visible; will-change: transform; animation: breathe .9s ease-in-out 1.05s infinite alternate; }
 .boot path { transform-origin: 50px 55.5px; }
-.boot .line { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .75s cubic-bezier(.6, 0, .2, 1) .05s forwards; }
-.boot .fill { fill: #fff; transform: scale(0); animation: pop .55s var(--ease) .6s forwards; }
-.boot .dee { fill: var(--crimson); transform: scale(0); animation: pop .6s var(--ease) .74s forwards; }
+.boot .line { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .66s cubic-bezier(.6, 0, .2, 1) forwards; }
+.boot .fill { fill: #fff; transform: scale(0); animation: pop .5s var(--ease) .5s forwards; }
+.boot .dee { fill: var(--crimson); transform: scale(0); animation: pop .5s var(--ease) .62s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pop { to { transform: scale(1); } }
 .booting.open .boot { pointer-events: none; }
 .booting.open .boot i { animation: gate .95s cubic-bezier(.7, 0, .2, 1) both; }
 .booting.open .boot .inner { animation-delay: .13s; }
-.booting.open .boot svg { animation: leave .42s cubic-bezier(.6, 0, .9, .5) both; }
+.booting.open .boot svg { animation: breathe .9s ease-in-out 1.05s infinite alternate, leave .42s cubic-bezier(.6, 0, .9, .5) both; }
+@keyframes breathe { to { transform: scale(1.05); } }
 @keyframes gate {
   from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% calc(50% - var(--from)), calc(50% + .866 * var(--from)) calc(50% - .5 * var(--from)), calc(50% + .866 * var(--from)) calc(50% + .5 * var(--from)), 50% calc(50% + var(--from)), calc(50% - .866 * var(--from)) calc(50% + .5 * var(--from)), calc(50% - .866 * var(--from)) calc(50% - .5 * var(--from)), 50% calc(50% - var(--from)), 0 0); }
   to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% calc(50% - 90vmax), calc(50% + .866 * 90vmax) calc(50% - .5 * 90vmax), calc(50% + .866 * 90vmax) calc(50% + .5 * 90vmax), 50% calc(50% + 90vmax), calc(50% - .866 * 90vmax) calc(50% + .5 * 90vmax), calc(50% - .866 * 90vmax) calc(50% - .5 * 90vmax), 50% calc(50% - 90vmax), 0 0); }
 }
-@keyframes leave { to { transform: scale(2.1); opacity: 0; } }
+@keyframes leave { to { scale: 2.1; opacity: 0; } }
 .booting .canvas, .booting .poster { transition: none; }
 
 /* ---------- navigation ---------- */
