@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("live")</script>
+<title>Daki Mobil Shop, Pejë</title>
+<meta name="description" content="Shitje, servisim dhe dekodim i telefonave në Pejë që nga viti 2016. Rr. Eliot Engel nr. 61. WhatsApp 049 432 552.">
+<meta name="theme-color" content="#e50046">
+<meta property="og:title" content="Daki Mobil Shop, Pejë">
+<meta property="og:description" content="Shitje, servisim dhe dekodim i telefonave në Pejë që nga viti 2016.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 0 112 111'%3E%3Cpath fill='%23ff0050' d='M57 1.85L93 22.55A14 14 0 0 1 100 34.7V76.3A14 14 0 0 1 93 88.45L57 109.15A14 14 0 0 1 43 109.15L7 88.45A14 14 0 0 1 0 76.3V34.7A14 14 0 0 1 7 22.55L43 1.85A14 14 0 0 1 57 1.85Z'/%3E%3Cpath fill='%23fff' d='M27.5 25H51.35A29.45 29.45 0 0 1 51.35 83.9H27.5V49.4a3 3 0 0 1 3-3H38.1a3 3 0 0 1 3 3V71.1H51.35A16.65 16.65 0 0 0 51.35 37.8H30.5a3 3 0 0 1-3-3Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+}}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hex" viewBox="0 0 100 111"><path fill-rule="evenodd" d="M57 1.85L93 22.55A14 14 0 0 1 100 34.7V76.3A14 14 0 0 1 93 88.45L57 109.15A14 14 0 0 1 43 109.15L7 88.45A14 14 0 0 1 0 76.3V34.7A14 14 0 0 1 7 22.55L43 1.85A14 14 0 0 1 57 1.85ZM27.5 25V34.8a3 3 0 0 0 3 3H51.35A16.65 16.65 0 0 1 51.35 71.1H41.1V49.4a3 3 0 0 0-3-3H30.5a3 3 0 0 0-3 3V83.9H51.35A29.45 29.45 0 0 0 51.35 25Z"/></symbol>
+  <symbol id="daki" viewBox="0 0 371 100"><path fill-rule="evenodd" d="M3 0H53.6A50 50 0 0 1 53.6 100H3A3 3 0 0 1 0 97V3A3 3 0 0 1 3 0ZM29 23.6V76.4H49A26.4 26.4 0 0 0 49 23.6Z"/><path fill-rule="evenodd" d="M150.2 0H173.4A4 4 0 0 1 177 2.4L220.2 96.6A2.4 2.4 0 0 1 218 100H190.6A3 3 0 0 1 187.8 98.1L181.6 82.6H141.4L135.2 98.1A3 3 0 0 1 132.4 100H105.4A2.4 2.4 0 0 1 103.2 96.6L146.6 2.4A4 4 0 0 1 150.2 0ZM161.5 31L149.2 61.4H173.8Z"/><path d="M231.2 0H254.2A3 3 0 0 1 257.2 3V36.5L286.4 1.4A4 4 0 0 1 289.5 0H319A2.2 2.2 0 0 1 320.7 3.6L287.6 42.4L323.4 96.4A2.4 2.4 0 0 1 321.4 100H292.2A4 4 0 0 1 288.8 98.2L267.8 65.6L257.2 77.9V97A3 3 0 0 1 254.2 100H231.2A3 3 0 0 1 228.2 97V3A3 3 0 0 1 231.2 0Z"/><path d="M344 0H367A3 3 0 0 1 370 3V97A3 3 0 0 1 367 100H344A3 3 0 0 1 341 97V3A3 3 0 0 1 344 0Z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8 8 0 1 1 12 19.900Zm4.400-6c-.2-.1-1.400-.7-1.600-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.600 6.600 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.9.900-1.100 2.200-.2 3.700a10.200 10.200 0 0 0 4 3.700c1.900.8 2.600.9 3.500.7.500-.1 1.400-.6 1.600-1.100.2-.6.2-1 .1-1.100 0-.2-.2-.2-.4-.4Z"/></symbol>
+</svg>
+
+<a class="skip" href="#shitje">Kalo te përmbajtja</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Daki Mobil Shop, kreu i faqes"><svg class="mark"><use href="#hex"/></svg><svg class="word"><use href="#daki"/></svg></a>
+  <nav aria-label="Kryesore">
+    <a href="#shitje">Shitje</a><a href="#servisim">Servisim</a><a href="#dekodim">Dekodim</a><a href="#produktet">Produktet</a><a href="#aksesore">Aksesorë</a><a href="#dyqani">Dyqani</a>
+  </nav>
+  <a class="btn small" data-wa="Përshëndetje Daki Mobil Shop!" href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>WhatsApp</a>
+</header>
+
+<div class="canvas" aria-hidden="true"><canvas id="stage"></canvas></div>
+
+<main id="top">
+
+  <section class="hero" data-room="crimson">
+    <h1 class="sign"><svg role="img" aria-label="Daki"><use href="#daki"/></svg><span>mobil shop</span></h1>
+    <picture class="poster" aria-hidden="true">
+      <source media="(max-aspect-ratio: 1/1)" srcset="img/hero-portrait.webp">
+      <img src="img/hero-landscape.webp" alt="" fetchpriority="high">
+    </picture>
+    <p class="lead copy" data-at="-1 .08">Shitje, servisim dhe dekodim i telefonave në Pejë, që nga viti 2016.</p>
+    <div class="actions copy" data-at="-1 .08">
+      <a class="btn" data-wa="Përshëndetje Daki Mobil Shop!" href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>Na shkruani në WhatsApp</a>
+      <a class="btn ghost" href="#produktet">Shikoni produktet</a>
+    </div>
+  </section>
+
+  <section class="scene" id="shitje" data-room="white" style="--len:3.6">
+    <div class="pin">
+      <div class="copy macro" data-at="-.12 .3">
+        <h2>iPhone 18<br>Pro Max</h2>
+      </div>
+      <div class="copy side" data-at=".46 1.04">
+        <h2>Zgjidhni ngjyrën.</h2>
+        <div class="swatches" role="radiogroup" aria-label="Ngjyra e iPhone 18 Pro Max">
+          <label><input type="radio" name="finish" value="burgundy" checked><i style="--c:#6b1a35"></i><span>Burgundy</span></label>
+          <label><input type="radio" name="finish" value="glacier"><i style="--c:#a9c0e2"></i><span>Glacier</span></label>
+          <label><input type="radio" name="finish" value="silver"><i style="--c:#e2e2e5"></i><span>Silver</span></label>
+          <label><input type="radio" name="finish" value="black"><i style="--c:#2a2a2e"></i><span>Black</span></label>
+        </div>
+        <p class="price"><strong>1.299 €</strong><span>256 GB, model eSIM</span></p>
+        <a class="btn" id="ask-finish" data-wa="Përshëndetje! A e keni në gjendje iPhone 18 Pro Max 256 GB, ngjyra Burgundy?" href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>Pyetni për gjendjen</a>
+      </div>
+      <img class="still" src="img/phone.webp" alt="iPhone 18 Pro Max në ngjyrën Burgundy, nga pas" loading="lazy">
+    </div>
+  </section>
+
+  <section class="scene" id="servisim" data-room="black" style="--len:3.4">
+    <div class="pin">
+      <div class="copy side" data-at=".02 1.02">
+        <h2>E hapim.<br>E rregullojmë.</h2>
+        <p>Ekran i thyer, bateri që nuk mban ose kamerë që nuk fokuson? Na e sillni telefonin dhe ju tregojmë çfarë i duhet.</p>
+        <a class="btn" data-wa="Përshëndetje! Kam nevojë për servisim. Telefoni dhe problemi: " href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>Na tregoni problemin</a>
+      </div>
+      <ul class="parts" aria-label="Pjesët e telefonit">
+        <li data-part="camera">Kamera</li><li data-part="board">Pllaka</li><li data-part="screen">Ekrani</li><li data-part="battery">Bateria</li><li data-part="body">Korniza</li>
+      </ul>
+      <img class="still" src="img/repair.webp" alt="iPhone 18 Pro Max me ekran të thyer" loading="lazy">
+    </div>
+  </section>
+
+  <section class="scene" id="dekodim" data-room="crimson" style="--len:2.3">
+    <div class="pin">
+      <div class="copy side" data-at="-.12 1.03">
+        <h2>Telefoni juaj. Operatori që zgjidhni ju.</h2>
+        <p>Nëse telefoni është i mbyllur në një rrjet, e dekodojmë që të punojë me kartelën tuaj.</p>
+        <div class="slide">
+          <span aria-hidden="true">rrëshqitni për ta zhbllokuar</span>
+          <input id="unlock" type="range" min="0" max="100" value="0" aria-label="Rrëshqitni për ta zhbllokuar telefonin">
+        </div>
+        <a class="btn ghost" data-wa="Përshëndetje! Dua ta dekodoj telefonin. Modeli dhe operatori: " href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>Pyetni për modelin tuaj</a>
+      </div>
+      <img class="still" src="img/lock.webp" alt="Telefon i bllokuar në rrjet" loading="lazy">
+    </div>
+  </section>
+
+  <section class="shelf" id="produktet" data-room="white">
+    <h2>Jo vetëm iPhone&nbsp;18.</h2>
+    <h3>Telefona</h3>
+    <ul class="prices">
+      <li><a data-wa="Përshëndetje! Jam i interesuar për iPhone 17 Pro Max 256 GB." href="https://wa.me/38349432552"><b>iPhone 17 Pro Max</b><span>256 GB, eSIM</span><em>1.119 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për Galaxy S26 Ultra 256 GB." href="https://wa.me/38349432552"><b>Galaxy S26 Ultra</b><span>12 GB RAM, 256 GB</span><em>819 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për Galaxy A57 5G 128 GB." href="https://wa.me/38349432552"><b>Galaxy A57 5G</b><span>8 GB RAM, 128 GB</span><em>309 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për Galaxy A17 128 GB." href="https://wa.me/38349432552"><b>Galaxy A17</b><span>4 GB RAM, 128 GB</span><em>159 €</em></a></li>
+    </ul>
+    <h3>Laptop, tablet, orë dhe më shumë</h3>
+    <ul class="prices">
+      <li><a data-wa="Përshëndetje! Jam i interesuar për MacBook Neo 13 inç." href="https://wa.me/38349432552"><b>MacBook Neo 13″</b><span>8 GB RAM, 512 GB</span><em>849 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për iPad 11 inç (A16)." href="https://wa.me/38349432552"><b>iPad 11″ (A16)</b><span>128 GB, Wi-Fi</span><em>359 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për Canon G7 X Mark III." href="https://wa.me/38349432552"><b>Canon G7 X Mark III</b><span></span><em>1.089 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për Apple Watch Ultra 4." href="https://wa.me/38349432552"><b>Apple Watch Ultra 4</b><span></span><em>849 €</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për Dyson." href="https://wa.me/38349432552"><b>Dyson</b><span></span><em class="ask">Pyetni për çmimin</em></a></li>
+      <li><a data-wa="Përshëndetje! Jam i interesuar për trotinetë Ninebot." href="https://wa.me/38349432552"><b>Trotineta Ninebot</b><span>E2, E3 Pro, F3 dhe Max G2</span><em>nga 279 €</em></a></li>
+    </ul>
+    <p class="note">Çmimet janë nga postimet tona në Instagram, gjatë vitit 2026. Për çmimin e sotëm, na shkruani.</p>
+  </section>
+
+  <section class="cases" id="aksesore" data-room="black">
+    <div class="rail">
+      <div class="track">
+        <div class="intro">
+          <h2>Vishni telefonin.</h2>
+          <p>Mbrojtëse për iPhone 17, Air, 17 Pro dhe 17 Pro Max, të fotografuara nga ne.</p>
+        </div>
+        <ul class="shots">
+          <li style="--r:1410/1400"><a data-wa="Përshëndetje! Jam i interesuar për mbrojtëse PITAKA." href="https://wa.me/38349432552">
+            <i><img src="img/case-pitaka.webp" width="1410" height="1400" alt="Katër mbrojtëse PITAKA në dyqanin Daki: vjollcë, blu, portokalli dhe e zezë" loading="lazy" decoding="async"></i>
+            <b>PITAKA</b><em class="ask">Pyetni për çmimin</em><span>iPhone 17 Pro Max</span></a></li>
+          <li style="--r:1108/1400"><a data-wa="Përshëndetje! Jam i interesuar për mbrojtëse me ngjyra." href="https://wa.me/38349432552">
+            <i><img src="img/case-magsafe.webp" width="1108" height="1400" alt="Tri mbrojtëse në dorë para mbishkrimit Daki: blu, e zezë dhe rozë" loading="lazy" decoding="async"></i>
+            <b>Me ngjyra</b><em class="ask">Pyetni për çmimin</em><span>iPhone 17 deri te 17 Pro Max</span></a></li>
+          <li style="--r:1380/1044"><a data-wa="Përshëndetje! Jam i interesuar për mbrojtëse Dingend." href="https://wa.me/38349432552">
+            <i><img src="img/case-dingend.webp" width="1380" height="1044" alt="Mbrojtëse Dingend portokalli me model gjeometrik, pranë kutisë" loading="lazy" decoding="async"></i>
+            <b>Dingend</b><em>19,99 €</em><span>iPhone 17 Pro dhe 17 Pro Max</span></a></li>
+          <li style="--r:1110/1400"><a data-wa="Përshëndetje! Jam i interesuar për mbrojtëse transparente me MagSafe." href="https://wa.me/38349432552">
+            <i><img src="img/case-clear.webp" width="1110" height="1400" alt="Dy iPhone me mbrojtëse transparente para logos Daki" loading="lazy" decoding="async"></i>
+            <b>Transparente</b><em class="ask">Pyetni për çmimin</em><span>MagSafe, iPhone 17 Pro dhe 17 Pro Max</span></a></li>
+        </ul>
+        <div class="more">
+          <h3>Edhe këto i kemi</h3>
+          <ul class="prices stacked">
+            <li><a data-wa="Përshëndetje! Jam i interesuar për mbrojtëse Apple TechWoven." href="https://wa.me/38349432552"><b>Apple TechWoven</b><span>MagSafe, iPhone 17, Air, 17 Pro dhe 17 Pro Max</span><em>29,99 €</em></a></li>
+            <li><a data-wa="Përshëndetje! Jam i interesuar për mbrojtëse Guess." href="https://wa.me/38349432552"><b>Guess</b><span>iPhone 17 Pro dhe 17 Pro Max</span><em class="ask">Pyetni për çmimin</em></a></li>
+          </ul>
+          <a class="btn" data-wa="Përshëndetje! Kërkoj mbrojtëse për telefonin tim. Modeli: " href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>Pyetni për modelin tuaj</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelf daily" id="perditshme" data-room="crimson" data-nav="aksesore">
+    <h2>Aksesorë për çdo ditë.</h2>
+    <div class="pair">
+      <ul class="prices stacked">
+        <li><a data-wa="Përshëndetje! Jam i interesuar për karikuesin Apple USB-C 20W." href="https://wa.me/38349432552"><b>Apple USB-C 20W</b><span>Karikues origjinal nga Apple</span><em class="ask">Pyetni për çmimin</em></a></li>
+        <li><a data-wa="Përshëndetje! Jam i interesuar për AirTag." href="https://wa.me/38349432552"><b>AirTag</b><span>Gjeni çelësat ose çantën nga iPhone</span><em>34,99 €</em></a></li>
+        <li><a data-wa="Përshëndetje! Jam i interesuar për AirTag 2." href="https://wa.me/38349432552"><b>AirTag 2</b><span>Modeli i ri</span><em>44,99 €</em></a></li>
+        <li><a data-wa="Përshëndetje! Jam i interesuar për Google Fitbit Air." href="https://wa.me/38349432552"><b>Google Fitbit Air</b><span>Rrahjet e zemrës, gjumi, deri në 7 ditë bateri</span><em>139 €</em></a></li>
+        <li><a data-wa="Përshëndetje! Jam i interesuar për Instax Mini 12." href="https://wa.me/38349432552"><b>Instax Mini 12</b><span>Kamerë me foto të menjëhershme</span><em>99 €</em></a></li>
+        <li><a data-wa="Përshëndetje! Jam i interesuar për xham mbrojtës. Modeli i telefonit: " href="https://wa.me/38349432552"><b>Xham mbrojtës</b><span>Për ekranin e telefonit tuaj</span><em class="ask">Pyetni për çmimin</em></a></li>
+      </ul>
+      <figure><img src="img/instax.webp" width="1530" height="1080" alt="Dy kuti Fujifilm Instax Mini 12, blu e çelët dhe e bardhë, në dyqan" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="note">Çmimet janë nga postimet tona në Instagram gjatë vitit 2026. Për çmimin e sotëm, na shkruani.</p>
+  </section>
+
+  <section class="store" id="dyqani" data-room="black">
+    <div class="copy side">
+      <h2>Dhjetë vjet në Pejë.</h2>
+      <address>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mobil+Shop+Daki%2C+Eliot+Engel+61%2C+Pej%C3%AB">Rr. Eliot Engel nr. 61<br>30000 Pejë</a>
+        <a href="tel:+38349432552">049 432 552</a>
+      </address>
+      <div class="actions">
+        <a class="btn" data-wa="Përshëndetje Daki Mobil Shop!" href="https://wa.me/38349432552"><svg><use href="#wa"/></svg>Na shkruani në WhatsApp</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Mobil+Shop+Daki%2C+Eliot+Engel+61%2C+Pej%C3%AB">Hapeni në hartë</a>
+      </div>
+    </div>
+    <img class="still" src="img/ten.webp" alt="Telefon me mbishkrimin 10 vite me ju" loading="lazy">
+    <footer>
+      <p><a href="https://www.instagram.com/mobilshopdaki/">Instagram: @mobilshopdaki</a></p>
+      <p>iPhone, iPad, MacBook, Apple Watch dhe AirTag janë marka të Apple Inc. Emrat e tjerë u takojnë pronarëve të tyre.</p>
+      <p class="credits">Fotot e iPhone, të përpunuara nga origjinalet: <a href="https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_rear.jpg">Burgundy</a> dhe <a href="https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_black_rear.jpg">Black</a> nga 茅野ふたば, <a href="https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_(Glacier_model)_-_4.jpg">Glacier</a> dhe <a href="https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_(burgundy_model)_-_2.jpg">ekrani</a> nga Kyu3a, <a href="https://commons.wikimedia.org/wiki/File:Apple_iPhone_18_Pro_(2026-11-13)_2.jpg">Silver</a> nga Olgierd Rudak, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.sq">CC BY-SA 4.0</a>. Glacier, Silver dhe Black janë fotografuar në iPhone 18 Pro.</p>
+    </footer>
+  </section>
+</main>
+
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script defer src="photos.js"></script>
+<script defer src="kit.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>
