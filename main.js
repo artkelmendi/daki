@@ -7,6 +7,20 @@
   const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
 
+  /* ---------- opening ---------- */
+  // the heavy 3D work waits until the logo has drawn itself, so the drawing never stutters
+  let booting = root.classList.contains('booting') && !root.classList.contains('open'), openAt = booting ? Infinity : -1e9, stage = null;
+  const drawn = booting ? new Promise(r => setTimeout(r, max(0, 1260 - performance.now()))) : Promise.resolve();
+  const openUp = () => {
+    if (!booting) return;
+    booting = false; openAt = stage ? performance.now() : -1e9; root.classList.add('open');
+    setTimeout(() => root.classList.remove('booting', 'open'), 1150);
+  };
+  if (booting) {
+    setTimeout(openUp, max(0, 3200 - performance.now()));
+    for (const e of ['pointerdown', 'wheel', 'touchstart', 'keydown']) addEventListener(e, openUp, { once: true, passive: true });
+  }
+
   /* ---------- WhatsApp links carry the question with them ---------- */
   const wa = (a, text) => { a.href = 'https://wa.me/38349432552?text=' + encodeURIComponent(text); };
   $$('[data-wa]').forEach(a => wa(a, a.dataset.wa));
@@ -15,8 +29,8 @@
   const ROOMS = { crimson: [229, 0, 70], white: [255, 255, 255], black: [10, 6, 8] };
   const sections = $$('main > section');
   const copies = $$('[data-at]').map(el => ({ el, sec: el.closest('section'), at: el.dataset.at.split(' ').map(Number), o: -1 }));
-  const navLinks = $$('.nav nav a'), track = $('.track'), shots = $$('.shots li').map(el => ({ el, img: el.querySelector('img') }));
-  let travel = 0;
+  const navLinks = $$('.nav nav a'), shots = $$('.shots li').map((el, i) => ({ el, img: el.querySelector('img'), cap: el.querySelector('.cap'), lean: [-3, 3.5, -2.5, 3][i % 4] }));
+  let travel = 0, step = 1;
   let vw, vh, land, box = {}, keys = [];
 
   // phone height as a share of the viewport, limited so the phone never gets wider than `share` of the screen
@@ -24,10 +38,9 @@
   const pose = o => ({ x: 0, y: 0, s: .7, rx: 0, ry: PI, rz: 0, fan: 0, env: 1, ...o });
   const measure = () => {
     vw = root.clientWidth; vh = innerHeight; land = vw > vh;
-    // wide screens: scrolling moves the case photos sideways; elsewhere they are a normal swipe row
-    root.classList.toggle('gliding', land && !calm); track.style.transform = '';
-    travel = land && !calm ? max(0, track.offsetWidth - vw) : 0; root.style.setProperty('--travel', travel + 'px');
-    for (const s of shots) { s.x = travel ? s.el.offsetLeft : 0; s.w = s.el.offsetWidth; if (!travel) s.img.style.removeProperty('--shift'); }
+    // every photo after the first gets its own stretch of scrolling to land in
+    root.classList.toggle('piling', !calm);
+    step = vh * .8; travel = calm ? 0 : step * (shots.length - .55); root.style.setProperty('--travel', travel + 'px');
     for (const s of sections) box[s.id || 'hero'] = { top: s.offsetTop, h: s.offsetHeight };
     const at = (id, p) => box[id].top + (box[id].h - vh) * p;
     const k = (y, o, how) => keys.push({ y, p: pose(o), how });
@@ -100,12 +113,17 @@
     let here = '';
     for (const s of sections) if (s.id && box[s.id].top - y < vh * .5) here = s.dataset.nav || s.id;
     for (const a of navLinks) a.hash === '#' + here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-    // the case photos glide past, each one drifting a little inside its frame
+    // case photos: each one lands on top of the pile, the ones below sink back and darken
     if (!seenCases && y > box.aksesore.top - vh * 3) { seenCases = true; for (const s of shots) s.img.loading = 'eager'; }
     if (travel && abs(y - box.aksesore.top - travel / 2) < travel / 2 + vh * 1.2) {
-      const x = clamp(y - box.aksesore.top, 0, travel);
-      track.style.transform = `translate3d(${-x}px, 0, 0)`;
-      for (const s of shots) s.img.style.setProperty('--shift', `${(clamp((s.x + s.w / 2 - x) / vw - .5, -1, 1) * -3.6).toFixed(2)}%`);
+      const q = (y - box.aksesore.top) / step, t = shots.map((s, i) => i ? clamp((q - i + .85) / .75) : 1);
+      shots.forEach((s, i) => {
+        const e = 1 - (1 - t[i]) ** 3, next = t[i + 1] ?? 0, under = t.slice(i + 1).reduce((a, b) => a + smooth(b), 0);
+        const show = min(i ? smooth(clamp((t[i] - .42) / .28)) : 1, 1 - smooth(clamp((next - .12) / .28)));
+        s.img.style.transform = `translate3d(0, ${((1 - e) * vh * 1.1).toFixed(1)}px, 0) rotate(${(s.lean + (1 - e) * s.lean * 3).toFixed(2)}deg) scale(${(1 - .035 * under).toFixed(4)})`;
+        s.img.style.filter = under ? `brightness(${max(.4, 1 - .34 * under).toFixed(3)})` : '';
+        s.cap.style.opacity = show; s.el.classList.toggle('top', show > .5);
+      });
     }
     // words fade in and out with the scene they belong to
     for (const w of copies) {
@@ -129,8 +147,8 @@
   });
   // keyboard focus brings its scene into view
   addEventListener('focusin', e => {
-    const c = travel && track.contains(e.target) && e.target.matches(':focus-visible') && e.target.getBoundingClientRect();
-    if (c) return go(box.aksesore.top + clamp(c.left + c.width / 2 - vw / 2 + clamp(scrollY - box.aksesore.top, 0, travel), 0, travel));
+    const c = travel ? shots.findIndex(s => s.el.contains(e.target)) : -1;
+    if (c >= 0 && e.target.matches(':focus-visible')) return go(box.aksesore.top + step * c);
     const w = copies.find(w => w.el.contains(e.target)); if (!w || w.o > .5 || !e.target.matches(':focus-visible')) return;
     const b = box[w.sec.id || 'hero']; go(w.sec.id ? b.top + (b.h - vh) * clamp((w.at[0] + w.at[1]) / 2, .1, .9) : 0);
   });
@@ -157,12 +175,12 @@
   });
 
   /* ---------- 3D stage ---------- */
-  let stage = null;
   const buildStage = async () => {
     const [THREE, { mergeGeometries }] = await Promise.all([
       import('three'), import('three/addons/utils/BufferGeometryUtils.js'),
       Promise.all(['600', '700', '800'].map(w => document.fonts.load(`${w} 40px Figtree`, 'Dakië'))).catch(() => { })
     ]);
+    await drawn;
     const renderer = new THREE.WebGLRenderer({ canvas: $('#stage'), antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.toneMapping = THREE.NeutralToneMapping;
     const kit = window.DakiKit(THREE, mergeGeometries), scene = new THREE.Scene();
@@ -204,13 +222,15 @@
       if (!cur || goal.cut || abs(goal.y - cur.y) > 1.5) cur = { ...goal };
       const k = calm ? 1 : 1 - exp(-dt * 10);
       for (const f in cur) if (f !== 'cut') cur[f] = mix(cur[f], goal[f], k);
+      // as the logo opens, the front phone turns to face you and the others come up beside it
+      const rise = 1 - (1 - clamp((now - openAt - 120) / 1700)) ** 4, fan = cur.fan * rise;
       if (abs(cur.y) > .98 && cur.fan < .01) { if (!blank) { renderer.clear(); blank = true; } return; }
       blank = false;
 
       px = mix(px, mx, 1 - exp(-dt * 5)); py = mix(py, my, 1 - exp(-dt * 5));
       const t = now / 1000, float = calm ? 0 : 1, sp = clamp((now - spinAt) / 1300), spin = calm ? 0 : -2 * PI * (1 - (1 - (1 - sp) ** 4));
-      const ry = cur.ry + px * .26 + sin(t * .55) * .025 * float + spin, rx = cur.rx + py * .14, bob = sin(t * .9) * .005 * float;
-      place(hero, cur.x, cur.y + bob, 0, cur.s, rx, ry, cur.rz);
+      const ry = cur.ry + px * .26 + sin(t * .55) * .025 * float + spin - (1 - rise) * 1.5, rx = cur.rx + py * .14, bob = sin(t * .9) * .005 * float;
+      place(hero, cur.x, cur.y + bob, 0, cur.s * (.86 + .14 * rise), rx, ry, cur.rz);
 
       // phone colour
       // the photo changes while the phone has its back turned
@@ -220,16 +240,16 @@
       scene.environmentIntensity = cur.env; sun.intensity = cur.env;
 
       // the other three stand next to it on the wall, then step out
-      const u = 1 - cur.fan, h0 = keys[0].p, gap = h0.s * .477 * (land ? .62 : .56) / camera.aspect;
+      const u = 1 - (land ? fan : cur.fan), h0 = keys[0].p, gap = h0.s * .477 * (land ? .62 : .56) / camera.aspect;
       friends.forEach((f, i) => {
-        f.group.visible = cur.fan > .004; if (!f.group.visible) return;
+        f.group.visible = fan > .004; if (!f.group.visible) return;
         const b = sin(t * .9 + f.off) * .005 * float;
-        place(f, h0.x + f.off * gap * (1 + u * .5), h0.y + b - u * (1.5 + abs(f.off) * .12), -abs(f.off) * 1.15, h0.s, h0.rx + py * .14, h0.ry + px * .26 + sin(t * .55 + f.off) * .025 * float, h0.rz + f.off * u * .1);
+        place(f, h0.x + f.off * gap * (land ? 1 : rise) * (1 + u * .5), h0.y + b - u * (1.5 + abs(f.off) * .12), -abs(f.off) * 1.15, h0.s, h0.rx + py * .14, h0.ry + px * .26 + sin(t * .55 + f.off) * .025 * float, h0.rz + f.off * u * .1);
       });
       [hero, ...friends].forEach((p, i) => {
-        const m = shadows[i], s = p.group.scale.x; m.visible = cur.fan > .02 && p.group.visible; if (!m.visible) return;
+        const m = shadows[i], s = p.group.scale.x; m.visible = fan > .02 && p.group.visible; if (!m.visible) return;
         m.position.set(p.group.position.x + .42 * s * 1.6, p.group.position.y - .75 * s * 1.6, p.group.position.z - 1.5);
-        m.scale.set(kit.PW * s * 1.94, kit.PH * s * 1.36, 1); m.rotation.z = -p.group.rotation.z; m.material.opacity = .55 * cur.fan ** 3;
+        m.scale.set(kit.PW * s * 1.94, kit.PH * s * 1.36, 1); m.rotation.z = -p.group.rotation.z; m.material.opacity = .55 * fan ** 3;
       });
 
       // screen content
@@ -268,7 +288,7 @@
     lenis?.raf(now);
     const y = scrollY;
     if (y !== seenY) { choreograph(y); seenY = y; }
-    if (stage) { stage.draw(now, y); if (!root.classList.contains('ready')) root.classList.add('ready'); }
+    if (stage) { stage.draw(now, y); if (!root.classList.contains('ready')) { root.classList.add('ready'); requestAnimationFrame(openUp); } }
     requestAnimationFrame(frame);
   };
   let w0 = innerWidth, h0 = innerHeight;
@@ -281,6 +301,7 @@
   new ResizeObserver(() => { const h = sections.at(-1).offsetTop; if (h !== box.dyqani.top) relayout(); }).observe($('main'));
   requestAnimationFrame(frame);
   buildStage().then(s => { stage = s; }).catch(err => {
+    openUp();
     console.warn('3D nuk u ngarkua, po shfaqen fotot:', err);
     root.classList.remove('live'); $$('.copy').forEach(c => c.removeAttribute('style')); root.style.removeProperty('--room');
     copies.length = 0; lenis?.destroy(); lenis = null;
